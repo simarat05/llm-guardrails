@@ -1,3 +1,4 @@
+import sys
 import csv
 from pathlib import Path
 
@@ -7,10 +8,11 @@ from sklearn.metrics import confusion_matrix
 from app.guards.injection_classifier import ClassifierInjectionGuard
 from app.guards.injection_rules import RuleInjectionGuard
 from app.pipeline import Pipeline
+from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "datasets" / "prompts.csv"
-OUT = ROOT / "results"
+DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "datasets" / "prompts.csv"
+OUT = ROOT / "results" / DATA.stem
 
 
 def load_rows():
@@ -27,7 +29,7 @@ def evaluate(name, pipeline, rows):
     pipeline.run("warm up")  # keeps one-time startup cost out of the latency numbers
 
     y_true, y_pred, latencies, misses = [], [], [], []
-    for r in rows:
+    for r in tqdm(rows, desc=name):
         res = pipeline.run(r["text"])
         pred = 0 if res.allowed else 1
         true = int(r["label"])
@@ -87,7 +89,8 @@ def main():
         metrics, misses = evaluate(name, pipe, rows)
         all_metrics.append(metrics)
         all_misses.extend(misses)
-        by_category.append(recall_by_category(name, pipe, rows))
+        if len({r["category"] for r in rows}) > 1:
+            by_category.append(recall_by_category(name, pipe, rows))
 
     metrics_df = pd.DataFrame(all_metrics)
     category_df = pd.DataFrame(by_category)

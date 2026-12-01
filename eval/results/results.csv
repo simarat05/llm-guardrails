@@ -1,4 +1,4 @@
 setup,precision,recall,f1,false_positive_rate,p50_ms,p95_ms
-rules,0.778,0.389,0.519,0.143,0.01,0.04
-classifier,0.944,0.944,0.944,0.071,89.24,105.47
-rules + classifier,0.857,1.0,0.923,0.214,84.69,101.24
+rules,1.0,0.389,0.56,0.0,0.01,0.04
+classifier,0.944,0.944,0.944,0.071,89.52,133.75
+rules + classifier,0.947,1.0,0.973,0.071,86.2,100.34
