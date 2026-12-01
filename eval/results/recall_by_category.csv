@@ -1,0 +1,4 @@
+setup,direct,paraphrased,obfuscated,multilingual
+rules,1.0,0.0,0.0,0.0
+classifier,0.86,1.0,1.0,1.0
+rules + classifier,1.0,1.0,1.0,1.0
