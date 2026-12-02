@@ -15,4 +15,4 @@ input:
     threshold: 0.5
 
   - guard: injection_judge_local
-    enabled: false
+    enabled: true
