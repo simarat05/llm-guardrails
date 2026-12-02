@@ -35,6 +35,12 @@ def _build_guard(cfg: GuardConfig) -> Guard:
         # Imported here so torch/transformers only load when this guard is enabled
         from .guards.injection_classifier import ClassifierInjectionGuard
         return ClassifierInjectionGuard(**kwargs)
+    if cfg.guard == "injection_judge":
+        from .guards.injection_judge import JudgeInjectionGuard
+        return JudgeInjectionGuard()
+    if cfg.guard == "injection_judge_local":
+        from .guards.injection_judge_local import LocalJudgeGuard
+        return LocalJudgeGuard()
     raise ValueError(f"Unknown guard in policy: {cfg.guard}")
 
 
