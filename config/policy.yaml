@@ -11,7 +11,7 @@ input:
     threshold: 0.7
 
   - guard: injection_classifier
-    enabled: false
+    enabled: true
     threshold: 0.5
 
   - guard: injection_judge_local
