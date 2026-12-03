@@ -71,11 +71,11 @@ class DecisionLog:
             res.final_text, _verdicts_json(("input", res)), res.total_ms,
         )
 
-    def record_chat(self, original, res):
+    def record_chat(self, original, res, endpoint="chat"):
         out = res.output_check
         total = res.input_check.total_ms + (out.total_ms if out else 0.0)
         self._insert(
-            "chat", original, res.allowed, res.blocked_stage, res.blocked_by,
+            endpoint, original, res.allowed, res.blocked_stage, res.blocked_by,
             res.input_check.final_text,  # the masked input, never the model's answer
             _verdicts_json(("input", res.input_check), ("output", out)), total,
         )

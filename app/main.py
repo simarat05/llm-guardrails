@@ -7,8 +7,10 @@ from .chat import ChatResult, GuardedChat
 from .logger import DecisionLog
 from .pipeline import PipelineResult
 from .policy import load_output_pipeline, load_pipeline
+from .rag_chat import GuardedRAG, RagResult
+from .retriever import Retriever
 
-app = FastAPI(title="LLM Guardrails", version="0.3.0")
+app = FastAPI(title="LLM Guardrails", version="0.4.0")
 
 
 class CheckRequest(BaseModel):
@@ -24,6 +26,11 @@ def get_pipeline():
 @lru_cache
 def get_chat():
     return GuardedChat(get_pipeline(), load_output_pipeline())
+
+
+@lru_cache
+def get_rag():
+    return GuardedRAG(get_pipeline(), load_output_pipeline(), Retriever())
 
 
 @lru_cache
@@ -48,4 +55,11 @@ def check(req: CheckRequest):
 def chat_endpoint(req: CheckRequest):
     res = get_chat().ask(req.text)
     get_log().record_chat(req.text, res)
+    return res
+
+
+@app.post("/rag", response_model=RagResult)
+def rag_endpoint(req: CheckRequest):
+    res = get_rag().ask(req.text)
+    get_log().record_chat(req.text, res, endpoint="rag")
     return res
