@@ -16,3 +16,8 @@ input:
 
   - guard: injection_judge_local
     enabled: true
+
+# Guards that check the model's answer before the user sees it
+output:
+  - guard: pii_regex
+    enabled: true

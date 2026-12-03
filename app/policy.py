@@ -1,10 +1,12 @@
 from pathlib import Path
+
 import yaml
 from pydantic import BaseModel
-from .pipeline import Pipeline
+
 from .guards.base import Guard
-from .guards.pii_regex import RegexPIIGuard
 from .guards.injection_rules import RuleInjectionGuard
+from .guards.pii_regex import RegexPIIGuard
+from .pipeline import Pipeline
 
 DEFAULT_POLICY = Path(__file__).resolve().parent.parent / "config" / "policy.yaml"
 
@@ -22,6 +24,7 @@ class PipelineConfig(BaseModel):
 class Policy(BaseModel):
     pipeline: PipelineConfig = PipelineConfig()
     input: list[GuardConfig] = []
+    output: list[GuardConfig] = []
 
 
 def _build_guard(cfg: GuardConfig) -> Guard:
@@ -31,8 +34,9 @@ def _build_guard(cfg: GuardConfig) -> Guard:
         return RegexPIIGuard()
     if cfg.guard == "injection_rules":
         return RuleInjectionGuard(**kwargs)
+    # The imports below are inside the branches so heavy libraries
+    # only load when that guard is actually enabled
     if cfg.guard == "injection_classifier":
-        # Imported here so torch/transformers only load when this guard is enabled
         from .guards.injection_classifier import ClassifierInjectionGuard
         return ClassifierInjectionGuard(**kwargs)
     if cfg.guard == "injection_judge":
@@ -44,9 +48,19 @@ def _build_guard(cfg: GuardConfig) -> Guard:
     raise ValueError(f"Unknown guard in policy: {cfg.guard}")
 
 
-def load_pipeline(path=DEFAULT_POLICY) -> Pipeline:
+def _load_policy(path) -> Policy:
     with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
-    policy = Policy(**data)
+    return Policy(**data)
+
+
+def load_pipeline(path=DEFAULT_POLICY) -> Pipeline:
+    policy = _load_policy(path)
     guards = [_build_guard(g) for g in policy.input if g.enabled]
+    return Pipeline(guards, short_circuit=policy.pipeline.short_circuit)
+
+
+def load_output_pipeline(path=DEFAULT_POLICY) -> Pipeline:
+    policy = _load_policy(path)
+    guards = [_build_guard(g) for g in policy.output if g.enabled]
     return Pipeline(guards, short_circuit=policy.pipeline.short_circuit)

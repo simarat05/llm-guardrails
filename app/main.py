@@ -1,10 +1,13 @@
 from functools import lru_cache
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-from .policy import load_pipeline
-from .pipeline import PipelineResult
 
-app = FastAPI(title="LLM Guardrails", version="0.1.0")
+from .chat import ChatResult, GuardedChat
+from .pipeline import PipelineResult
+from .policy import load_output_pipeline, load_pipeline
+
+app = FastAPI(title="LLM Guardrails", version="0.2.0")
 
 
 class CheckRequest(BaseModel):
@@ -17,6 +20,11 @@ def get_pipeline():
     return load_pipeline()
 
 
+@lru_cache
+def get_chat():
+    return GuardedChat(get_pipeline(), load_output_pipeline())
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -26,3 +34,8 @@ def health():
 @app.post("/check", response_model=PipelineResult)
 def check(req: CheckRequest):
     return get_pipeline().run(req.text)
+
+
+@app.post("/chat", response_model=ChatResult)
+def chat_endpoint(req: CheckRequest):
+    return get_chat().ask(req.text)
