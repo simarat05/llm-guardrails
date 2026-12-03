@@ -4,10 +4,11 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from .chat import ChatResult, GuardedChat
+from .logger import DecisionLog
 from .pipeline import PipelineResult
 from .policy import load_output_pipeline, load_pipeline
 
-app = FastAPI(title="LLM Guardrails", version="0.2.0")
+app = FastAPI(title="LLM Guardrails", version="0.3.0")
 
 
 class CheckRequest(BaseModel):
@@ -25,6 +26,11 @@ def get_chat():
     return GuardedChat(get_pipeline(), load_output_pipeline())
 
 
+@lru_cache
+def get_log():
+    return DecisionLog()
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -33,9 +39,13 @@ def health():
 # Plain `def` (not async): guard checks are blocking, so FastAPI runs them in a thread pool
 @app.post("/check", response_model=PipelineResult)
 def check(req: CheckRequest):
-    return get_pipeline().run(req.text)
+    res = get_pipeline().run(req.text)
+    get_log().record_check(req.text, res)
+    return res
 
 
 @app.post("/chat", response_model=ChatResult)
 def chat_endpoint(req: CheckRequest):
-    return get_chat().ask(req.text)
+    res = get_chat().ask(req.text)
+    get_log().record_chat(req.text, res)
+    return res
