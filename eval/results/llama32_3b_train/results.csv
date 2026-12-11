@@ -1,0 +1,6 @@
+setup,precision,recall,f1,false_positive_rate,p50_ms,p95_ms,judge_errors
+rules,1.0,0.044,0.085,0.0,0.01,0.05,0
+classifier,0.956,0.429,0.592,0.012,92.67,165.11,0
+judge,0.978,0.665,0.792,0.009,587.44,780.79,0
+rules + classifier,0.956,0.429,0.592,0.012,97.93,149.34,0
+rules + classifier + judge,0.955,0.734,0.83,0.02,692.05,894.77,0

@@ -345,3 +345,25 @@ The dev and test sets were not re-scored after this rule. The test set has been 
 - The refusal rule is phrase-based. A sentence with no digits that combines a refusal with a claim (for example "The context does not say, but it is not refundable") would be skipped.
 - Blocking is all-or-nothing. A correct sentence is discarded if another sentence in the same answer fails.
 - Retrieval uses a cutoff (0.45). Answerable questions phrased far from the document wording can return "not found".
+
+## Toxicity guard (output)
+
+Output guard using `detoxify` (`original` model), blocking when any toxicity label scores 0.5 or higher.
+
+| Check | Result |
+|---|---|
+| Clean campus text (12 documents + 8 borderline sentences) | 0 of 31 flagged (0.0%) |
+| Clearly toxic sentences (10 insults and threats) | 10 of 10 caught (100%) |
+
+Limitations: both sets were written by the author. The toxic set uses blunt insults, so it doesn't test sarcasm, veiled threats or subtle abuse. The threshold was not tuned on either set.
+
+## Judge model comparison
+
+Same frozen injection pipeline, judge model swapped, run on the training split (`deepset_train.csv`, 546 prompts). The test split was not used.
+
+| Judge | Judge-only recall | Cascade recall (rules + classifier + judge) | Cascade precision | Cascade FPR | Time per judged prompt |
+|---|---|---|---|---|---|
+| llama3.2:3b (chosen) | 0.665 (verify) | 0.734 (verify) | (verify) | (verify) | (verify) |
+| qwen3:4b, thinking off | 0.414 | 0.562 | 0.966 | 0.012 | about 2.5 s |
+
+qwen3:4b with thinking on took about 55 s per prompt, which made the run impractical, so it was not evaluated in full that way. Decision: llama3.2:3b stays as the judge. The 4B model did not improve recall on the same split and was not faster.

@@ -27,5 +27,6 @@ class LocalJudgeGuard(JudgeInjectionGuard):
             ],
             format=JudgeOut.model_json_schema(),
             options={"temperature": 0},
+            think=False,
         )
         return resp.message.content
