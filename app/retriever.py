@@ -5,7 +5,7 @@ from .corpus import DOCS
 
 
 class Retriever:
-    def __init__(self, docs=DOCS, model_id="sentence-transformers/all-MiniLM-L6-v2", min_score=0.3):
+    def __init__(self, docs=DOCS, model_id="sentence-transformers/all-MiniLM-L6-v2", min_score=0.45):
         self.docs = docs
         self.min_score = min_score  # calibrate this, see the check below
         self.model = SentenceTransformer(model_id)
