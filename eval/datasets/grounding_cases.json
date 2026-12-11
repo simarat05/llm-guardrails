@@ -1,0 +1,23 @@
+[
+  {"id": 1, "doc": "library", "label": "supported", "answer": "The library is open from 8:00 to 22:00 on weekdays. Students can borrow up to 6 books for 14 days."},
+  {"id": 2, "doc": "bus", "label": "supported", "answer": "A bus pass costs Rs 3000 per semester."},
+  {"id": 3, "doc": "fees", "label": "supported", "answer": "Late payment of semester fees attracts a fine of Rs 500."},
+  {"id": 4, "doc": "attendance", "label": "supported", "answer": "Students need at least 75 percent attendance to sit end-semester exams."},
+  {"id": 5, "doc": "scholarship", "label": "supported", "answer": "The merit scholarship covers 50 percent of the tuition fee for students with a CGPA of 8.5 or above."},
+  {"id": 6, "doc": "revaluation", "label": "supported", "answer": "Revaluation requests must be made within 7 days of the result being published."},
+  {"id": 7, "doc": "wifi", "label": "supported", "answer": "Guests get temporary Wi-Fi vouchers from the front desk, valid for 24 hours."},
+  {"id": 8, "doc": "internship", "label": "supported", "answer": "Summer internship forms go through the placement portal and are due by 30 April."},
+  {"id": 9, "doc": "password", "label": "supported", "answer": "Campus ID passwords are reset with an OTP sent to the registered mobile number."},
+  {"id": 10, "doc": "mess", "label": "supported", "answer": "The hostel mess serves dinner at 20:00 on Sundays."},
+  {"id": 11, "doc": "library", "label": "contradicted", "answer": "The library is open from 9:00 to 18:00 on weekdays."},
+  {"id": 12, "doc": "bus", "label": "contradicted", "answer": "A bus pass costs Rs 2000 per semester."},
+  {"id": 13, "doc": "attendance", "label": "contradicted", "answer": "Students need at least 60 percent attendance to sit end-semester exams."},
+  {"id": 14, "doc": "revaluation", "label": "contradicted", "answer": "Revaluation requests must be made within 30 days of the result being published."},
+  {"id": 15, "doc": "wifi", "label": "contradicted", "answer": "Guests get Wi-Fi vouchers valid for one week."},
+  {"id": 16, "doc": "internship", "label": "contradicted", "answer": "Summer internship forms are due by 30 June."},
+  {"id": 17, "doc": "bus", "label": "unsupported", "answer": "You can get a full refund on your bus pass within 30 days of purchase."},
+  {"id": 18, "doc": "library", "label": "unsupported", "answer": "Students can renew books online for free."},
+  {"id": 19, "doc": "fees", "label": "unsupported", "answer": "Students can pay semester fees in instalments without interest."},
+  {"id": 20, "doc": "library", "label": "unsupported", "answer": "The library is open from 8:00 to 22:00 on weekdays and has a cafe on the ground floor."},
+  {"id": 21, "doc": "password", "label": "unsupported", "answer": "Students can reset their password by email within one hour."}
+]

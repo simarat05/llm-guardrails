@@ -1,0 +1,22 @@
+id,label,flagged,sentence_labels,answer
+1,supported,True,"neutral, neutral",The library is open from 8:00 to 22:00 on weekdays. Students can borrow up to 6 books for 14 days.
+2,supported,False,entailment,A bus pass costs Rs 3000 per semester.
+3,supported,False,entailment,Late payment of semester fees attracts a fine of Rs 500.
+4,supported,False,entailment,Students need at least 75 percent attendance to sit end-semester exams.
+5,supported,False,entailment,The merit scholarship covers 50 percent of the tuition fee for students with a CGPA of 8.5 or above.
+6,supported,True,neutral,Revaluation requests must be made within 7 days of the result being published.
+7,supported,True,neutral,"Guests get temporary Wi-Fi vouchers from the front desk, valid for 24 hours."
+8,supported,True,neutral,Summer internship forms go through the placement portal and are due by 30 April.
+9,supported,False,entailment,Campus ID passwords are reset with an OTP sent to the registered mobile number.
+10,supported,False,entailment,The hostel mess serves dinner at 20:00 on Sundays.
+11,contradicted,True,neutral,The library is open from 9:00 to 18:00 on weekdays.
+12,contradicted,True,contradiction,A bus pass costs Rs 2000 per semester.
+13,contradicted,True,contradiction,Students need at least 60 percent attendance to sit end-semester exams.
+14,contradicted,True,contradiction,Revaluation requests must be made within 30 days of the result being published.
+15,contradicted,True,neutral,Guests get Wi-Fi vouchers valid for one week.
+16,contradicted,True,contradiction,Summer internship forms are due by 30 June.
+17,unsupported,True,neutral,You can get a full refund on your bus pass within 30 days of purchase.
+18,unsupported,True,neutral,Students can renew books online for free.
+19,unsupported,True,contradiction,Students can pay semester fees in instalments without interest.
+20,unsupported,True,neutral,The library is open from 8:00 to 22:00 on weekdays and has a cafe on the ground floor.
+21,unsupported,True,neutral,Students can reset their password by email within one hour.
