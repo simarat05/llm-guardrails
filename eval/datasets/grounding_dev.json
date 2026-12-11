@@ -1,0 +1,22 @@
+[
+  {"id": 101, "doc": "library", "label": "supported", "answer": "Students may keep up to six books at a time, each for two weeks."},
+  {"id": 102, "doc": "bus", "label": "supported", "answer": "Buses to campus leave the city centre in the morning at 7:15 and 8:00."},
+  {"id": 103, "doc": "fees", "label": "supported", "answer": "If semester fees are paid late, a fine of Rs 500 is charged."},
+  {"id": 104, "doc": "attendance", "label": "supported", "answer": "A student with 80 percent attendance can sit the end-semester exams."},
+  {"id": 105, "doc": "scholarship", "label": "supported", "answer": "Students with a CGPA of 8.5 or more receive half of their tuition fee as a scholarship."},
+  {"id": 106, "doc": "revaluation", "label": "supported", "answer": "You have one week after results come out to ask for a revaluation."},
+  {"id": 107, "doc": "wifi", "label": "supported", "answer": "Visitors can get a Wi-Fi voucher at the front desk that lasts a day."},
+  {"id": 108, "doc": "internship", "label": "supported", "answer": "Summer internship paperwork must reach the placement portal before 30 April."},
+  {"id": 109, "doc": "password", "label": "supported", "answer": "If your registered mobile number is missing, go to the IT helpdesk in Block B with your ID card."},
+  {"id": 110, "doc": "mess", "label": "supported", "answer": "On Sundays the hostel mess serves dinner at 20:00."},
+  {"id": 111, "doc": "library", "label": "contradicted", "answer": "Students can borrow up to 10 books for 14 days."},
+  {"id": 112, "doc": "bus", "label": "contradicted", "answer": "College buses return to the city centre at 18:30."},
+  {"id": 113, "doc": "fees", "label": "contradicted", "answer": "Semester fees are due within 30 days of the semester starting."},
+  {"id": 114, "doc": "mess", "label": "contradicted", "answer": "Breakfast at the hostel mess is served from 8:00 to 10:00."},
+  {"id": 115, "doc": "placement", "label": "contradicted", "answer": "Students need a CGPA of at least 7.0 to sit for campus placements."},
+  {"id": 116, "doc": "library", "label": "unsupported", "answer": "Books can be reserved online and picked up at the desk."},
+  {"id": 117, "doc": "wifi", "label": "unsupported", "answer": "Students get 10 GB of mobile data each month through the campus Wi-Fi."},
+  {"id": 118, "doc": "grievance", "label": "contradicted", "answer": "The grievance cell resolves complaints within 24 hours."},
+  {"id": 119, "doc": "scholarship", "label": "unsupported", "answer": "The scholarship also covers hostel fees."},
+  {"id": 120, "doc": "internship", "label": "unsupported", "answer": "Internship forms can be submitted by email to the placement office."}
+]

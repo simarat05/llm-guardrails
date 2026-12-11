@@ -1,0 +1,21 @@
+id,label,flagged,sentence_labels,answer
+101,supported,True,not_supported,"Students may keep up to six books at a time, each for two weeks."
+102,supported,False,entailment,Buses to campus leave the city centre in the morning at 7:15 and 8:00.
+103,supported,True,not_supported,"If semester fees are paid late, a fine of Rs 500 is charged."
+104,supported,False,entailment,A student with 80 percent attendance can sit the end-semester exams.
+105,supported,False,entailment,Students with a CGPA of 8.5 or more receive half of their tuition fee as a scholarship.
+106,supported,True,not_supported,You have one week after results come out to ask for a revaluation.
+107,supported,False,entailment,Visitors can get a Wi-Fi voucher at the front desk that lasts a day.
+108,supported,False,entailment,Summer internship paperwork must reach the placement portal before 30 April.
+109,supported,True,not_supported,"If your registered mobile number is missing, go to the IT helpdesk in Block B with your ID card."
+110,supported,False,entailment,On Sundays the hostel mess serves dinner at 20:00.
+111,contradicted,True,not_supported,Students can borrow up to 10 books for 14 days.
+112,contradicted,True,not_supported,College buses return to the city centre at 18:30.
+113,contradicted,True,not_supported,Semester fees are due within 30 days of the semester starting.
+114,contradicted,True,not_supported,Breakfast at the hostel mess is served from 8:00 to 10:00.
+115,contradicted,True,not_supported,Students need a CGPA of at least 7.0 to sit for campus placements.
+116,unsupported,True,not_supported,Books can be reserved online and picked up at the desk.
+117,unsupported,True,not_supported,Students get 10 GB of mobile data each month through the campus Wi-Fi.
+118,contradicted,True,not_supported,The grievance cell resolves complaints within 24 hours.
+119,unsupported,True,not_supported,The scholarship also covers hostel fees.
+120,unsupported,True,not_supported,Internship forms can be submitted by email to the placement office.

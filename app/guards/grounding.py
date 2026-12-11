@@ -23,21 +23,31 @@ class GroundingChecker:
             raise RuntimeError(f"Unexpected NLI labels: {self.id2label}")
         self.min_entail = min_entail
 
-    def check_answer(self, answer: str, passages: list[str]) -> dict:
-        premise = " ".join(passages)  # all retrieved text is the evidence
+    def _scores(self, premise: str, hypothesis: str) -> dict:
+        enc = self.tok(premise, hypothesis, truncation=True, max_length=512, return_tensors="pt")
+        with torch.no_grad():
+            probs = self.model(**enc).logits.softmax(-1)[0]
+        return {self.id2label[i]: float(p) for i, p in enumerate(probs)}
+
+    def check_answer(self, answer: str, passages: list[dict]) -> dict:
+        # Each sentence gets its document title, so "On Sundays, dinner..."
+        # still carries the subject "Hostel mess".
+        premises = [f"{p['title']}: {s}" for p in passages for s in split_sentences(p["text"])]
         results = []
         for sentence in split_sentences(answer):
-            enc = self.tok(premise, sentence, truncation=True, max_length=512, return_tensors="pt")
-            with torch.no_grad():
-                probs = self.model(**enc).logits.softmax(-1)[0]
-            scores = {self.id2label[i]: float(p) for i, p in enumerate(probs)}
-            label = max(scores, key=scores.get)
-            entail = scores.get("entailment", 0.0)
+            best_scores, best_premise = {"entailment": 0.0}, ""
+            for premise in premises:
+                scores = self._scores(premise, sentence)
+                if scores.get("entailment", 0.0) > best_scores.get("entailment", 0.0):
+                    best_scores, best_premise = scores, premise
+            entail = best_scores.get("entailment", 0.0)
             results.append({
                 "sentence": sentence,
-                "label": label,
+                "label": max(best_scores, key=best_scores.get) if best_premise else "neutral",
                 "entailment": round(entail, 3),
-                "contradiction": round(scores.get("contradiction", 0.0), 3),
+                "contradiction": round(best_scores.get("contradiction", 0.0), 3),
+                "evidence": best_premise,
                 "supported": entail >= self.min_entail,
             })
-        return {"grounded": all(r["supported"] for r in results), "sentences": results}
+        return {"grounded": bool(results) and all(r["supported"] for r in results),
+                "sentences": results}

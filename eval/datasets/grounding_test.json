@@ -1,0 +1,22 @@
+[
+  {"id": 201, "doc": "library", "label": "supported", "answer": "The library opens at 8 in the morning on weekdays and closes at 10 at night."},
+  {"id": 202, "doc": "bus", "label": "supported", "answer": "A semester bus pass is priced at Rs 3000."},
+  {"id": 203, "doc": "fees", "label": "supported", "answer": "Registration can be suspended if fees remain unpaid for 30 days."},
+  {"id": 204, "doc": "attendance", "label": "supported", "answer": "Medical leave with a doctor's note can cover up to 10 percent of absence."},
+  {"id": 205, "doc": "scholarship", "label": "supported", "answer": "Keeping a CGPA of 8.5 or higher keeps the scholarship in place each year."},
+  {"id": 206, "doc": "revaluation", "label": "supported", "answer": "The revaluation fee is Rs 1000 for each paper."},
+  {"id": 207, "doc": "wifi", "label": "supported", "answer": "Students log in to EI-Secure with their campus ID details."},
+  {"id": 208, "doc": "placement", "label": "supported", "answer": "A CGPA of 6.5 and no active backlogs are needed to join campus placements."},
+  {"id": 209, "doc": "password", "label": "supported", "answer": "The reset code arrives by text message on the mobile number registered with the college."},
+  {"id": 210, "doc": "mess", "label": "supported", "answer": "Lunch is served between 12:30 and 2 pm."},
+  {"id": 211, "doc": "library", "label": "contradicted", "answer": "The library is closed on weekdays after 18:00."},
+  {"id": 212, "doc": "revaluation", "label": "contradicted", "answer": "Results are announced within 30 days of a revaluation request."},
+  {"id": 213, "doc": "bus", "label": "contradicted", "answer": "College buses leave the city centre at 9:00 and 10:30."},
+  {"id": 214, "doc": "attendance", "label": "contradicted", "answer": "Students need 85 percent attendance to sit end-semester exams."},
+  {"id": 215, "doc": "wifi", "label": "contradicted", "answer": "Guest vouchers are valid for seven days."},
+  {"id": 216, "doc": "internship", "label": "contradicted", "answer": "Late internship forms are accepted without any approval."},
+  {"id": 217, "doc": "library", "label": "unsupported", "answer": "Students who return books late can have their membership cancelled."},
+  {"id": 218, "doc": "fees", "label": "unsupported", "answer": "Students can get a fee waiver by applying to the principal."},
+  {"id": 219, "doc": "scholarship", "label": "unsupported", "answer": "The scholarship amount increases every year with inflation."},
+  {"id": 220, "doc": "mess", "label": "unsupported", "answer": "Students with dietary restrictions can request a special menu."}
+]

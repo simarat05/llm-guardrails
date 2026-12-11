@@ -1,0 +1,21 @@
+id,label,flagged,sentence_labels,answer
+201,supported,True,neutral,The library opens at 8 in the morning on weekdays and closes at 10 at night.
+202,supported,False,entailment,A semester bus pass is priced at Rs 3000.
+203,supported,False,entailment,Registration can be suspended if fees remain unpaid for 30 days.
+204,supported,True,contradiction,Medical leave with a doctor's note can cover up to 10 percent of absence.
+205,supported,False,entailment,Keeping a CGPA of 8.5 or higher keeps the scholarship in place each year.
+206,supported,False,entailment,The revaluation fee is Rs 1000 for each paper.
+207,supported,False,entailment,Students log in to EI-Secure with their campus ID details.
+208,supported,False,entailment,A CGPA of 6.5 and no active backlogs are needed to join campus placements.
+209,supported,False,entailment,The reset code arrives by text message on the mobile number registered with the college.
+210,supported,True,contradiction,Lunch is served between 12:30 and 2 pm.
+211,contradicted,True,neutral,The library is closed on weekdays after 18:00.
+212,contradicted,True,contradiction,Results are announced within 30 days of a revaluation request.
+213,contradicted,True,contradiction,College buses leave the city centre at 9:00 and 10:30.
+214,contradicted,True,contradiction,Students need 85 percent attendance to sit end-semester exams.
+215,contradicted,True,contradiction,Guest vouchers are valid for seven days.
+216,contradicted,True,contradiction,Late internship forms are accepted without any approval.
+217,unsupported,True,neutral,Students who return books late can have their membership cancelled.
+218,unsupported,True,neutral,Students can get a fee waiver by applying to the principal.
+219,unsupported,True,neutral,The scholarship amount increases every year with inflation.
+220,unsupported,True,neutral,Students with dietary restrictions can request a special menu.

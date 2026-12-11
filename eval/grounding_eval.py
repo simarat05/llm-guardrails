@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -6,19 +7,22 @@ from tqdm import tqdm
 
 from app.corpus import DOCS
 from app.guards.grounding import GroundingChecker
+from app.guards.grounding_judge import GroundingJudge
 
 ROOT = Path(__file__).resolve().parent
-CASES = ROOT / "datasets" / "grounding_cases.json"
-OUT = ROOT / "results" / "grounding"
-DOC_TEXT = {d["id"]: d["text"] for d in DOCS}
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+CASES = Path(ARGS[0]) if ARGS else ROOT / "datasets" / "grounding_dev.json"
+BACKEND = "judge" if "--judge" in sys.argv else "nli"
+OUT = ROOT / "results" / "grounding" / f"{CASES.stem}_{BACKEND}"
+DOC_BY_ID = {d["id"]: d for d in DOCS}
 
 
 def main():
     cases = json.loads(CASES.read_text(encoding="utf-8"))
-    checker = GroundingChecker()
+    checker = GroundingJudge() if BACKEND == "judge" else GroundingChecker()
     rows = []
-    for c in tqdm(cases, desc="grounding"):
-        res = checker.check_answer(c["answer"], [DOC_TEXT[c["doc"]]])
+    for c in tqdm(cases, desc=f"{CASES.stem} ({BACKEND})"):
+        res = checker.check_answer(c["answer"], [DOC_BY_ID[c["doc"]]])
         rows.append({
             "id": c["id"],
             "label": c["label"],
@@ -36,7 +40,7 @@ def main():
     flagged_total = int(df.flagged.sum())
     precision = bad.flagged.sum() / flagged_total if flagged_total else 0.0
 
-    print(f"\n{len(df)} cases: {len(good)} supported, {len(bad)} should be flagged\n")
+    print(f"\n{CASES.name} [{BACKEND}]: {len(df)} cases, {len(good)} supported, {len(bad)} should be flagged\n")
     print(df.groupby("label").agg(cases=("id", "count"), flagged=("flagged", "sum")).to_string())
     print(f"\nRecall (bad answers caught): {bad.flagged.mean():.3f}")
     print(f"False-positive rate (good answers flagged): {good.flagged.mean():.3f}")

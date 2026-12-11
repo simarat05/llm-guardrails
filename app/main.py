@@ -4,13 +4,14 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from .chat import ChatResult, GuardedChat
+from .guards.grounding import GroundingChecker
 from .logger import DecisionLog
 from .pipeline import PipelineResult
 from .policy import load_output_pipeline, load_pipeline
 from .rag_chat import GuardedRAG, RagResult
 from .retriever import Retriever
 
-app = FastAPI(title="LLM Guardrails", version="0.4.0")
+app = FastAPI(title="LLM Guardrails", version="0.5.0")
 
 
 class CheckRequest(BaseModel):
@@ -30,7 +31,8 @@ def get_chat():
 
 @lru_cache
 def get_rag():
-    return GuardedRAG(get_pipeline(), load_output_pipeline(), Retriever())
+    return GuardedRAG(get_pipeline(), load_output_pipeline(), Retriever(),
+                      grounder=GroundingChecker())
 
 
 @lru_cache
