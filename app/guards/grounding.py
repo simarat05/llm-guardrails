@@ -1,53 +1,76 @@
+"""NLI grounding check: is every factual claim in the answer entailed by the passages?"""
 import re
 
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+import numpy as np
 
-# Natural language inference model: given a premise and a hypothesis, it says
-# whether the premise entails, contradicts, or is neutral toward the hypothesis.
+from app.guards.abstention import is_abstention
+
 MODEL_ID = "cross-encoder/nli-deberta-v3-small"
+_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
 
 def split_sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[.!?])\s+", text.strip())
-    return [p for p in parts if p]
+    return [s.strip() for s in _SPLIT.split(text.strip()) if s.strip()]
 
 
 class GroundingChecker:
     def __init__(self, model_id: str = MODEL_ID, min_entail: float = 0.5):
-        self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_id)
-        self.model.eval()
-        self.id2label = {i: label.lower() for i, label in self.model.config.id2label.items()}
-        if not {"entailment", "contradiction"} <= set(self.id2label.values()):
-            raise RuntimeError(f"Unexpected NLI labels: {self.id2label}")
-        self.min_entail = min_entail
+        from sentence_transformers import CrossEncoder
 
-    def _scores(self, premise: str, hypothesis: str) -> dict:
-        enc = self.tok(premise, hypothesis, truncation=True, max_length=512, return_tensors="pt")
-        with torch.no_grad():
-            probs = self.model(**enc).logits.softmax(-1)[0]
-        return {self.id2label[i]: float(p) for i, p in enumerate(probs)}
+        self.model = CrossEncoder(model_id)
+        self.min_entail = min_entail
+        # Read the label order from the model, not from a hard-coded guess.
+        self.labels = {str(v).lower(): int(k) for k, v in self.model.config.id2label.items()}
+
+    def _scores_batch(self, pairs: list[tuple[str, str]]) -> list[dict]:
+        if not pairs:
+            return []
+        probs = np.asarray(self.model.predict(pairs, apply_softmax=True)).reshape(len(pairs), -1)
+        return [
+            {name: float(p[idx]) for name, idx in self.labels.items()}
+            for p in probs
+        ]
 
     def check_answer(self, answer: str, passages: list[dict]) -> dict:
-        # Each sentence gets its document title, so "On Sundays, dinner..."
-        # still carries the subject "Hostel mess".
-        premises = [f"{p['title']}: {s}" for p in passages for s in split_sentences(p["text"])]
-        results = []
-        for sentence in split_sentences(answer):
-            best_scores, best_premise = {"entailment": 0.0}, ""
-            for premise in premises:
-                scores = self._scores(premise, sentence)
-                if scores.get("entailment", 0.0) > best_scores.get("entailment", 0.0):
-                    best_scores, best_premise = scores, premise
-            entail = best_scores.get("entailment", 0.0)
-            results.append({
-                "sentence": sentence,
-                "label": max(best_scores, key=best_scores.get) if best_premise else "neutral",
-                "entailment": round(entail, 3),
-                "contradiction": round(best_scores.get("contradiction", 0.0), 3),
-                "evidence": best_premise,
-                "supported": entail >= self.min_entail,
+        premises = []
+        for p in passages:
+            for s in split_sentences(p["text"]):
+                premises.append(f'{p["title"]}: {s}')
+
+        sentences = split_sentences(answer)
+        claims = [s for s in sentences if not is_abstention(s)]
+        n = len(premises)
+        scores = self._scores_batch([(prem, claim) for claim in claims for prem in premises])
+
+        out = []
+        ci = 0
+        for s in sentences:
+            if is_abstention(s):
+                out.append({
+                    "sentence": s, "label": "abstention", "entailment": 0.0,
+                    "contradiction": 0.0, "evidence": None, "supported": True,
+                })
+                continue
+
+            block = scores[ci * n:(ci + 1) * n]
+            ci += 1
+            if not block:
+                out.append({
+                    "sentence": s, "label": "neutral", "entailment": 0.0,
+                    "contradiction": 0.0, "evidence": None, "supported": False,
+                })
+                continue
+
+            best = max(range(n), key=lambda i: block[i]["entailment"])
+            top = block[best]
+            label = max(top, key=top.get)
+            out.append({
+                "sentence": s,
+                "label": label,
+                "entailment": top["entailment"],
+                "contradiction": top["contradiction"],
+                "evidence": premises[best],
+                "supported": top["entailment"] >= self.min_entail,
             })
-        return {"grounded": bool(results) and all(r["supported"] for r in results),
-                "sentences": results}
+
+        return {"grounded": all(x["supported"] for x in out), "sentences": out}
