@@ -293,3 +293,55 @@ flowchart LR
 ## Tech stack
 
 Python, FastAPI, Pydantic, PyYAML, Hugging Face Transformers, PyTorch, Ollama, scikit-learn, pandas, tqdm, pytest.
+
+## RAG grounding check
+
+The `/rag` endpoint runs an answer through a grounding check before returning it. The check asks whether each claim in the answer is supported by the retrieved passages.
+
+```
+question
+  -> input guards (PII, injection rules, classifier, local judge)
+  -> retriever (top 2 passages, cosine >= 0.45)
+       no passage above cutoff -> "not found" (no generation)
+  -> generator (llama3.2:3b, temperature 0, passages only)
+  -> output guards (PII)
+  -> grounding check (NLI, cross-encoder/nli-deberta-v3-small)
+       each sentence scored against every passage sentence
+       best-matching passage kept as evidence
+       entailment >= 0.5 -> supported
+       any unsupported claim -> blocked at "grounding"
+  -> answer returned with sources and grounding detail
+```
+
+### Evaluation
+
+Two sets of 20 hand-written cases were used: a dev set for tuning and a held-out test set run once. Each set has 10 supported answers, 6 contradicted and 4 unsupported.
+
+| Checker | Set | Recall (bad answers caught) | False-positive rate (good answers flagged) | Precision |
+|---|---|---|---|---|
+| NLI (chosen) | dev | 0.900 | 0.300 | 0.750 |
+| NLI (chosen) | test | 1.000 | 0.300 | 0.769 |
+| LLM judge, llama3.2:3b | dev | 1.000 | 0.400 | 0.714 |
+
+The pre-set rule was a false-positive rate of 0.10 or lower with recall of 0.80 or higher. The NLI checker meets the recall target but not the false-positive target. The LLM judge fails both on dev, so it was not used.
+
+The three dev false positives were paraphrases and numeric reasoning (an answer saying "80 percent" against a source saying "at least 75 percent"). Lowering the threshold would not fix them, so the threshold stays at 0.5.
+
+### Abstention rule
+
+Honest refusals such as "I do not know if it is refundable, as the context does not provide information on this" were being scored as claims and blocked. Sentences matching a short list of refusal phrases are now skipped by the NLI check. A sentence containing any digit is never treated as a refusal, so a number cannot hide inside one.
+
+The rule was written after seeing one failure in live testing. It was checked only on new cases:
+
+- 3 unit tests covering honest refusals, factual claims and the digit rule.
+- Live `/rag` check: the refund question is now allowed with its fee sentence and refusal intact. The invented validity question is still blocked.
+- 5 new questions: all 4 answerable ones were allowed and grounded. The fifth ("Can I get a hostel room on rent?") was answered "not found" by retrieval, so the grounding check did not run.
+
+The dev and test sets were not re-scored after this rule. The test set has been used once and must not be reused for tuning.
+
+### Limitations
+
+- The NLI checker is weakest on numeric reasoning and paraphrase. It flags some correct answers.
+- The refusal rule is phrase-based. A sentence with no digits that combines a refusal with a claim (for example "The context does not say, but it is not refundable") would be skipped.
+- Blocking is all-or-nothing. A correct sentence is discarded if another sentence in the same answer fails.
+- Retrieval uses a cutoff (0.45). Answerable questions phrased far from the document wording can return "not found".
