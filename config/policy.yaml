@@ -21,3 +21,7 @@ input:
 output:
   - guard: pii_regex
     enabled: true
+
+  - guard: toxicity
+    enabled: true
+    threshold: 0.5

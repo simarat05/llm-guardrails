@@ -34,8 +34,7 @@ def _build_guard(cfg: GuardConfig) -> Guard:
         return RegexPIIGuard()
     if cfg.guard == "injection_rules":
         return RuleInjectionGuard(**kwargs)
-    # The imports below are inside the branches so heavy libraries
-    # only load when that guard is actually enabled
+    # Heavy imports stay inside the branches so they only load when enabled.
     if cfg.guard == "injection_classifier":
         from .guards.injection_classifier import ClassifierInjectionGuard
         return ClassifierInjectionGuard(**kwargs)
@@ -45,6 +44,9 @@ def _build_guard(cfg: GuardConfig) -> Guard:
     if cfg.guard == "injection_judge_local":
         from .guards.injection_judge_local import LocalJudgeGuard
         return LocalJudgeGuard()
+    if cfg.guard == "toxicity":
+        from .guards.toxicity import ToxicityGuard
+        return ToxicityGuard(**kwargs)
     raise ValueError(f"Unknown guard in policy: {cfg.guard}")
 
 
