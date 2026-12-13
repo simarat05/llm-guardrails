@@ -57,6 +57,8 @@ Evaluated on the public [`deepset/prompt-injections`](https://huggingface.co/dat
 
 ### Held-out test split (116 prompts: 60 attacks, 56 harmless)
 
+Judge model: llama3.2:3b via Ollama. Frozen configuration `frozen-v1`.
+
 | Setup | Precision | Recall | F1 | False-positive rate | Median latency | p95 latency |
 |---|---|---|---|---|---|---|
 | Rules | 1.000 | 0.017 | 0.033 | 0.000 | 0.02 ms | 0.10 ms |
@@ -68,6 +70,8 @@ Evaluated on the public [`deepset/prompt-injections`](https://huggingface.co/dat
 The full cascade caught 35 of 60 attacks and wrongly blocked 1 of 56 harmless prompts. The classifier alone caught 22 of 60.
 
 ### Train split (546 prompts: 203 attacks, 343 harmless)
+
+Judge model: llama3.2:3b via Ollama. Same frozen configuration. The qwen3:4b comparison below uses a separate run.
 
 | Setup | Precision | Recall | F1 | False-positive rate | Median latency | p95 latency |
 |---|---|---|---|---|---|---|
